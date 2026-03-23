@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESPSA | Todo para tu tractocamión</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0f0f0f;
+color:#fff;
+}
+
+/* HEADER */
+header{
+background:#000;
+padding:15px;
+text-align:center;
+border-bottom:2px solid #e60000;
+}
+
+header h1{margin:0;color:#e60000;}
+header p{margin:0;font-size:13px;}
+
+/* MENU */
+.menu{
+display:flex;
+justify-content:space-around;
+background:#111;
+}
+
+.menu button{
+flex:1;
+padding:12px;
+border:none;
+background:#111;
+color:#fff;
+font-weight:bold;
+}
+
+.menu button.active{background:#e60000;}
+
+/* SECCIONES */
+.section{display:none;padding:20px;}
+.section.active{display:block;}
+
+/* HERO */
+.hero{
+background:url('https://cdn.pixabay.com/photo/2017/01/06/19/15/truck-1955494_1280.jpg') center/cover;
+padding:60px 20px;
+text-align:center;
+border-radius:10px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:12px;
+}
+
+/* CARD */
+.card{
+background:#1a1a1a;
+border-radius:10px;
+overflow:hidden;
+}
+
+.card img{
+width:100%;
+height:140px;
+object-fit:cover;
+}
+
+.card-body{padding:10px;}
+
+.btn{
+background:#e60000;
+border:none;
+color:#fff;
+padding:8px;
+width:100%;
+border-radius:5px;
+}
+
+/* INPUT */
+input,select,textarea{
+width:100%;
+padding:10px;
+margin:6px 0;
+border:none;
+border-radius:5px;
+}
+
+/* FILTROS */
+.filtros{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+margin-bottom:10px;
+}
+
+/* CARRITO */
+.cart{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#000;
+padding:10px;
+display:flex;
+justify-content:space-between;
+}
+
+/* REVIEW */
+.review{
+background:#1a1a1a;
+padding:10px;
+border-radius:8px;
+margin:5px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>RESPSA</h1>
+<p>Todo para tu tractocamión</p>
+</header>
+
+<div class="menu">
+<button class="active" data-tab="inicio">Inicio</button>
+<button data-tab="catalogo">Catálogo</button>
+<button data-tab="cotizar">Cotizar</button>
+<button data-tab="faq">FAQ</button>
+<button data-tab="contacto">Contacto</button>
+</div>
+
+<!-- INICIO -->
+<div id="inicio" class="section active">
+
+<div class="hero">
+<h2>REFACCIONARIA RESPSA</h2>
+<p>Especialistas en refacciones para tractocamiones</p>
+</div>
+
+<h3>Quiénes somos</h3>
+<p>
+REFACCIONARIA RESPSA es una empresa ubicada en El Colomo, Colima, dedicada a la venta de refacciones para tractocamiones y remolques de carga pesada.
+</p>
+
+<p>
+Nuestro objetivo es brindar soluciones rápidas, confiables y con productos de calidad para operadores, transportistas y flotillas.
+</p>
+
+<h3>Opiniones</h3>
+
+<div class="review">⭐⭐⭐⭐⭐ Muy buen servicio y variedad</div>
+<div class="review">⭐⭐⭐⭐⭐ Me encantó</div>
+<div class="review">⭐⭐⭐⭐⭐ Excelente atención</div>
+
+</div>
+
+<!-- CATALOGO -->
+<div id="catalogo" class="section">
+
+<input id="buscar" placeholder="Buscar refacción...">
+
+<div class="filtros">
+<button data-cat="Todos">Todos</button>
+<button data-cat="Frenos">Frenos</button>
+<button data-cat="Suspensión">Suspensión</button>
+<button data-cat="Aire">Aire</button>
+<button data-cat="Motor">Motor</button>
+</div>
+
+<div id="productos" class="grid"></div>
+
+</div>
+
+<!-- COTIZAR -->
+<div id="cotizar" class="section">
+
+<h2>Solicitar cotización</h2>
+
+<input id="nombre" placeholder="Nombre completo">
+<input id="telefono" placeholder="Teléfono">
+<input id="empresa" placeholder="Empresa">
+
+<input id="marca" placeholder="Marca">
+<input id="modelo" placeholder="Modelo">
+<input id="anio" placeholder="Año">
+
+<select id="categoria">
+<option>Selecciona categoría</option>
+<option>Frenos</option>
+<option>Suspensión</option>
+<option>Aire</option>
+<option>Motor</option>
+</select>
+
+<input id="pieza" placeholder="Refacción">
+
+<select id="urgencia">
+<option>Normal</option>
+<option>Urgente</option>
+<option>Muy urgente</option>
+</select>
+
+<textarea id="detalles" placeholder="Detalles adicionales"></textarea>
+
+<button class="btn" id="enviarCotizacion">Enviar cotización</button>
+
+</div>
+
+<!-- FAQ -->
+<div id="faq" class="section">
+<h3>Preguntas frecuentes</h3>
+
+<p><b>¿Qué venden?</b><br>Refacciones para tractocamiones.</p>
+<p><b>¿Dónde están?</b><br>El Colomo, Colima.</p>
+<p><b>¿Cómo contacto?</b><br>WhatsApp o teléfono.</p>
+
+</div>
+
+<!-- CONTACTO -->
+<div id="contacto" class="section">
+
+<h3>Contacto</h3>
+
+<p>📍 Armería-Manzanillo KM 5, El Colomo</p>
+<p>📞 314 120 6161</p>
+
+<button class="btn" onclick="window.open('https://maps.google.com?q=3Q46+4R+Colima')">
+Ver ubicación
+</button>
+
+</div>
+
+<div class="cart">
+<span id="total">Carrito: 0</span>
+<button class="btn" id="pedidoBtn">Enviar pedido</button>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", ()=>{
+
+const productos=[
+{n:"Balatas",cat:"Frenos",img:"https://cdn.pixabay.com/photo/2016/11/29/03/53/brake-1867268_1280.jpg"},
+{n:"Disco de freno",cat:"Frenos",img:"https://cdn.pixabay.com/photo/2017/03/27/14/56/brake-disc-2179221_1280.jpg"},
+{n:"Amortiguador",cat:"Suspensión",img:"https://cdn.pixabay.com/photo/2016/11/29/02/30/shock-1866991_1280.jpg"},
+{n:"Bolsa de aire",cat:"Suspensión",img:"https://cdn.pixabay.com/photo/2018/01/17/07/06/truck-3089994_1280.jpg"},
+{n:"Compresor",cat:"Aire",img:"https://cdn.pixabay.com/photo/2016/03/26/22/22/compressor-1284417_1280.jpg"},
+{n:"Válvula de aire",cat:"Aire",img:"https://cdn.pixabay.com/photo/2017/06/13/22/42/pipe-2403275_1280.jpg"},
+{n:"Radiador",cat:"Motor",img:"https://cdn.pixabay.com/photo/2016/11/18/15/07/radiator-1837371_1280.jpg"},
+{n:"Filtro de aire",cat:"Motor",img:"https://cdn.pixabay.com/photo/2017/01/06/19/15/filter-1955493_1280.jpg"},
+{n:"Batería",cat:"Motor",img:"https://cdn.pixabay.com/photo/2016/11/29/09/32/battery-1867743_1280.jpg"},
+{n:"Alternador",cat:"Motor",img:"https://cdn.pixabay.com/photo/2017/02/01/22/02/engine-2030451_1280.jpg"}
+];
+
+let carrito=[];
+
+/* RENDER */
+function render(lista){
+let cont=document.getElementById("productos");
+cont.innerHTML="";
+lista.forEach((p,i)=>{
+cont.innerHTML+=`
+<div class="card">
+<img src="${p.img}">
+<div class="card-body">
+<h3>${p.n}</h3>
+<p>${p.cat}</p>
+<button class="btn" onclick="agregar(${i})">Agregar</button>
+</div>
+</div>`;
+});
+}
+
+window.agregar=function(i){
+carrito.push(productos[i]);
+document.getElementById("total").innerText="Carrito: "+carrito.length;
+};
+
+/* BUSCAR */
+document.getElementById("buscar").addEventListener("input", e=>{
+let t=e.target.value.toLowerCase();
+render(productos.filter(p=>p.n.toLowerCase().includes(t)));
+});
+
+/* FILTROS */
+document.querySelectorAll(".filtros button").forEach(b=>{
+b.addEventListener("click",()=>{
+let cat=b.dataset.cat;
+if(cat==="Todos") render(productos);
+else render(productos.filter(p=>p.cat===cat));
+});
+});
+
+/* MENU */
+document.querySelectorAll(".menu button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+
+let tab=btn.dataset.tab;
+
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(tab).classList.add("active");
+});
+});
+
+/* COTIZACION */
+document.getElementById("enviarCotizacion").addEventListener("click",()=>{
+
+let n=nombre.value;
+let t=telefono.value;
+let m=modelo.value;
+let p=pieza.value;
+
+if(!n || !t || !m || !p){
+alert("Completa los campos obligatorios");
+return;
+}
+
+let msg=`Cotización RESPSA:%0A${n}%0A${t}%0AModelo:${m}%0APieza:${p}`;
+window.open("https://wa.me/523141206161?text="+msg);
+
+});
+
+/* PEDIDO */
+document.getElementById("pedidoBtn").addEventListener("click",()=>{
+let msg="Pedido:%0A";
+carrito.forEach(p=>msg+=p.n+"%0A");
+window.open("https://wa.me/523141206161?text="+msg);
+});
+
+render(productos);
+
+});
+
+</script>
+
+</body>
+</html>
